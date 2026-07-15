@@ -1,0 +1,60 @@
+# =====================
+# Virtual environment
+# =====================
+venv/
+.env/
+.env.*
+
+# =====================
+# Python cache
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# =====================
+# Pytest
+# =====================
+.pytest_cache/
+.cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
+
+# =====================
+# Logs
+# =====================
+*.log
+
+# =====================
+# IDE / Editor
+# =====================
+.vscode/
+.idea/
+
+# =====================
+# OS files
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# MyPy / type checkers
+# =====================
+.mypy_cache/
+.dmypy.json
+
+# =====================
+# Docker (optional if used later)
+# =====================
+*.pid
+
+# =====================
+# Local database files (if any)
+# =====================
+*.sqlite3
+*.db
