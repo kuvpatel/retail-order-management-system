@@ -1,24 +1,34 @@
 import { useState, useEffect } from "react";
-import type { UpdateCustomerRequest } from "../../api/customerApi";
+import type { CustomerRequest } from "../../api/customerApi";
 
 type Props = {
   show: boolean;
+  mode: "create" | "edit";
   onClose: () => void;
-  onSave: (data: UpdateCustomerRequest) => void;
-  initialData: UpdateCustomerRequest;
+  onSave: (data: CustomerRequest) => void;
+  initialData?: CustomerRequest;
 };
 
-export default function EditCustomerModal({
+const emptyCustomer: CustomerRequest = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  city: "",
+  country: "",
+};
+
+export default function CustomerModal({
   show,
+  mode,
   onClose,
   onSave,
   initialData,
 }: Props) {
-  const [form, setForm] = useState(initialData);
+  const [form, setForm] = useState<CustomerRequest>(emptyCustomer);
 
   useEffect(() => {
-    setForm(initialData);
-  }, [initialData]);
+    setForm(initialData ?? emptyCustomer);
+  }, [initialData, show]);
 
   if (!show) return null;
 
@@ -37,8 +47,16 @@ export default function EditCustomerModal({
         <div className="modal-content">
 
           <div className="modal-header">
-            <h5 className="modal-title">Edit Customer</h5>
-            <button className="btn-close" onClick={onClose} />
+            <h5 className="modal-title">
+              {mode === "create"
+                ? "Create Customer"
+                : "Edit Customer"}
+            </h5>
+
+            <button
+              className="btn-close"
+              onClick={onClose}
+            />
           </div>
 
           <div className="modal-body">
@@ -82,9 +100,11 @@ export default function EditCustomerModal({
               value={form.country}
               onChange={handleChange}
             />
+
           </div>
 
           <div className="modal-footer">
+
             <button
               className="btn btn-secondary"
               onClick={onClose}
@@ -96,8 +116,11 @@ export default function EditCustomerModal({
               className="btn btn-primary"
               onClick={() => onSave(form)}
             >
-              Save
+              {mode === "create"
+                ? "Create"
+                : "Save"}
             </button>
+
           </div>
 
         </div>

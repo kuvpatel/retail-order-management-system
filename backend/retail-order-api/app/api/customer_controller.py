@@ -3,13 +3,16 @@ from fastapi import (
     Depends,
     Query,
     Path,
-    HTTPException
+    HTTPException,
+    status
 )
 
 from app.dependencies.dependencies import get_customer_service
+from app.services.interfaces.i_customer_service import ICustomerService
+from app.schemas.create_customer_request import CreateCustomerRequest
 from app.schemas.customer_response import CustomerResponse
 from app.services.customer_service import CustomerService
-from app.schemas.customer_request import UpdateCustomerRequest
+from app.schemas.update_customer_request import UpdateCustomerRequest
 
 
 from app.dependencies.dependencies import get_order_service
@@ -126,3 +129,14 @@ def delete_customer(customer_id: int, service: CustomerService = Depends(get_cus
             status_code=400,
             detail=str(ex)
         )
+    
+@router.post(
+    "",
+    response_model=CustomerResponse,
+    status_code=status.HTTP_201_CREATED
+)
+def create_customer(
+    request: CreateCustomerRequest,
+    service: ICustomerService = Depends(get_customer_service)
+):
+    return service.create_customer(request)

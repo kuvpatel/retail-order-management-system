@@ -2,7 +2,8 @@ from abc import ABC, abstractmethod
 
 from app.models.customer import Customer
 from app.core.paged_result import PagedResult
-from app.schemas.customer_request import UpdateCustomerRequest
+from app.schemas.update_customer_request import UpdateCustomerRequest
+from app.schemas.create_customer_request import CreateCustomerRequest
 
 class ICustomerRepository(ABC):
 
@@ -28,4 +29,8 @@ class ICustomerRepository(ABC):
 
     @abstractmethod
     def delete(self, customer_id: int) -> bool:
+        pass
+
+    @abstractmethod
+    def create_customer(self, request: CreateCustomerRequest) -> Customer:
         pass

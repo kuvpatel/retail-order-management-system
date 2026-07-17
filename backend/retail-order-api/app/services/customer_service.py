@@ -6,6 +6,7 @@ from app.repositories.interfaces.i_customer_repository import (
     ICustomerRepository,
 )
 
+from app.schemas.create_customer_request import CreateCustomerRequest
 from app.schemas.customer_response import CustomerResponse
 from app.schemas.paged_response import PagedResponse
 from app.schemas.paging_response import PagingResponse
@@ -88,7 +89,7 @@ class CustomerService(ICustomerService):
             dateCreated=customer.created_date,
         )
     
-    from app.schemas.customer_request import UpdateCustomerRequest
+    from app.schemas.update_customer_request import UpdateCustomerRequest
 
     def update_customer(
         self,
@@ -117,3 +118,19 @@ class CustomerService(ICustomerService):
                 extra={"customer_id": customer_id, "error": str(ex)}
             )
             raise
+
+    def create_customer(self, request: CreateCustomerRequest) -> CustomerResponse:
+
+        customer = self.customer_repository.create_customer(request)
+
+        return CustomerResponse(
+            id=customer.customer_id,
+            firstName=customer.first_name,
+            lastName=customer.last_name,
+            email=customer.email,
+            city=customer.city,
+            country=customer.country,
+            dateCreated=customer.created_date,
+        )
+
+        # return CustomerResponse.model_validate(customer) 

@@ -15,6 +15,14 @@ export interface Customer {
   dateCreated: string;
 }
 
+export interface CustomerRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  city: string;
+  country: string;
+}
+
 export interface Paging {
   page: number;
   pageSize: number;
@@ -32,19 +40,9 @@ export interface GetCustomersParams {
   pageSize: number;
   search?: string;
   location?: string;
-
   sortBy?: string;
   direction?: string;
 }
-
-export interface UpdateCustomerRequest {
-  firstName: string;
-  lastName: string;
-  email: string;
-  city: string;
-  country: string;
-}
-
 
 export const getCustomers = async (
   params: GetCustomersParams
@@ -56,11 +54,17 @@ export const getCustomers = async (
   return response.data;
 };
 
+export const createCustomer = async (
+  payload: CustomerRequest
+): Promise<Customer> => {
+  const response = await axiosClient.post("/customers", payload);
+  return response.data;
+};
 
 export const updateCustomer = async (
   id: number,
-  payload: UpdateCustomerRequest
-) => {
+  payload: CustomerRequest
+): Promise<Customer> => {
   const response = await axiosClient.put(`/customers/${id}`, payload);
   return response.data;
 };

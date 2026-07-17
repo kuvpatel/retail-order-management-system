@@ -3,10 +3,11 @@ import logging
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 from app.models.customer import Customer
-from app.schemas.customer_request import UpdateCustomerRequest
+from app.schemas.update_customer_request import UpdateCustomerRequest
 from app.models.customer import Customer
 from app.core.paged_result import PagedResult
 from app.core.paging import Paging
+from app.schemas.create_customer_request import CreateCustomerRequest
 from app.repositories.interfaces.i_customer_repository import (
     ICustomerRepository,
 )
@@ -129,7 +130,7 @@ class CustomerRepository(ICustomerRepository):
             .first()
         )
     
-    from app.schemas.customer_request import UpdateCustomerRequest
+    from app.schemas.update_customer_request import UpdateCustomerRequest
 
     def update(self, customer_id: int, data: UpdateCustomerRequest) -> Customer | None:
 
@@ -142,8 +143,8 @@ class CustomerRepository(ICustomerRepository):
         if not customer:
             return None
 
-        customer.first_name = data.firstName
-        customer.last_name = data.lastName
+        customer.first_name = data.first_name
+        customer.last_name = data.last_name
         customer.email = data.email
         customer.city = data.city
         customer.country = data.country
@@ -172,3 +173,19 @@ class CustomerRepository(ICustomerRepository):
         self.db.commit()
 
         return True
+    
+    def create_customer(self, request: CreateCustomerRequest) -> Customer:
+
+        customer = Customer(
+            first_name=request.first_name,
+            last_name=request.last_name,
+            email=request.email,
+            city=request.city,
+            country=request.country
+        )
+
+        self.db.add(customer)
+        self.db.commit()
+        self.db.refresh(customer)
+
+        return customer

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCustomer } from "../../hooks/useCustomer";
 import { useUpdateCustomer } from "../../hooks/useUpdateCustomer";
-import EditCustomerModal from "../../components/customers/EditCustomerModal";
-import type{ UpdateCustomerRequest } from "../../api/customerApi";
+import CustomerModal from "../../components/customers/CustomerModal";
+import type{ CustomerRequest } from "../../api/customerApi";
 import { useDeleteCustomer } from "../../hooks/useDeleteCustomer";
 import  ConfirmModal from "../../components/common/ConfirmModal";
 
@@ -27,7 +27,7 @@ export default function CustomerDetailsPage() {
     );
   }
 
-  const handleSave = (updated: UpdateCustomerRequest) => {
+  const handleSave = (updated: CustomerRequest) => {
     updateCustomer.mutate(
       { id: customerId, data: updated },
       {
@@ -84,17 +84,18 @@ export default function CustomerDetailsPage() {
       </div>
 
       {/* MODAL */}
-      <EditCustomerModal
-        show={showModal}
-        onClose={() => setShowModal(false)}
-        onSave={handleSave}
-        initialData={{
+      <CustomerModal
+      show={showModal}
+      mode="edit"
+      onClose={() => setShowModal(false)}
+      onSave={handleSave}
+      initialData={{
           firstName: data.firstName,
           lastName: data.lastName,
           email: data.email,
           city: data.city,
           country: data.country,
-        }}
+      }}
       />
 
       <ConfirmModal

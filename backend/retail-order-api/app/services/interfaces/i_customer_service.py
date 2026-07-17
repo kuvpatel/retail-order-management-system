@@ -2,7 +2,8 @@ from abc import ABC, abstractmethod
 
 from app.schemas.customer_response import CustomerResponse
 from app.schemas.paged_response import PagedResponse
-from app.schemas.customer_request import UpdateCustomerRequest
+from app.schemas.update_customer_request import UpdateCustomerRequest
+from app.schemas.create_customer_request import CreateCustomerRequest
 
 
 class ICustomerService(ABC):
@@ -34,4 +35,8 @@ class ICustomerService(ABC):
 
     @abstractmethod
     def delete_customer(self, customer_id: int) -> bool:
+        pass
+
+    @abstractmethod
+    def create_customer(self, request: CreateCustomerRequest) -> CustomerResponse:
         pass

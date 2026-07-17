@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateCustomer } from "../api/customerApi";
-import type { UpdateCustomerRequest } from "../api/customerApi";
+import type { CustomerRequest } from "../api/customerApi";
 import { useToast } from "../components/toast/ToastProvider";
 import { useMutationWithLoading } from "./useMutationWithLoading";
 
@@ -15,7 +15,7 @@ export function useUpdateCustomer() {
       data,
     }: {
       id: number;
-      data: UpdateCustomerRequest;
+      data: CustomerRequest;
     }) => updateCustomer(id, data),
 
     onMutate: loading.onMutate,

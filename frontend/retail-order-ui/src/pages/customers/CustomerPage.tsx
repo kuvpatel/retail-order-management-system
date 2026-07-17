@@ -5,7 +5,11 @@ import { useCustomers } from "../../hooks/useCustomer";
 import { useDebounce } from "../../hooks/useDebounce";
 
 import DeleteCustomerModal from "../../components/customers/DeleteCustomerModal";
+import CustomerModal from "../../components/customers/CustomerModal";
 import { useDeleteCustomer } from "../../hooks/useDeleteCustomer";
+import { useCreateCustomer } from "../../hooks/useCreateCustomer";
+
+import type { CustomerRequest } from "../../api/customerApi";
 
 export default function CustomersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -117,6 +121,19 @@ const handleDelete = () => {
   });
 };
 
+const [showCreateModal, setShowCreateModal] = useState(false);
+
+const createCustomer = useCreateCustomer();
+
+const handleCreate = (customer: CustomerRequest) => {
+    createCustomer.mutate(customer, {
+        onSuccess: () => {
+            setShowCreateModal(false);
+        },
+    });
+};
+
+
   // ---------------------------
   // UI
   // ---------------------------
@@ -131,6 +148,15 @@ const handleDelete = () => {
         value={search}
         onChange={(e) => handleSearchChange(e.target.value)}
       />
+
+    <button
+        className="btn btn-primary"
+        onClick={() => setShowCreateModal(true)}
+    >
+        <i className="bi bi-plus-lg me-2"></i>
+        Add Customer
+    </button>
+
 
       {/* LOADING */}
       {isLoading && (
@@ -232,6 +258,13 @@ const handleDelete = () => {
           </button>
         </div>
       )}
+
+    <CustomerModal
+        show={showCreateModal}
+        mode="create"
+        onClose={() => setShowCreateModal(false)}
+        onSave={handleCreate}
+    />
 
        <DeleteCustomerModal
             show={customerToDelete !== null}
